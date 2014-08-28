@@ -8,20 +8,20 @@
 
 1. Get the current [android ndk](https://developer.android.com/sdk/ndk/index.html) (`r10` at the time of writing).
 1. Set up a standalone toolchain:
-  ```bash
+  ```Shell
   $ cd ${HOME}/android-ndk-r10/build/tools
   $ rm -rf ${HOME}/android-toolchain
   ```
 1. On Linux:
-  ```bash
+  ```Shell
   $ ./make-standalone-toolchain.sh --arch=arm --ndk-dir=${HOME}/android-ndk-r10 --install-dir=${HOME}/android-toolchain --platform=android-8 --system=linux-x86_64 --toolchain=arm-linux-androideabi-4.8
   ```
 1. On Mac:
-  ```bash
+  ```Shell
   $ ./make-standalone-toolchain.sh --arch=arm --ndk-dir=${HOME}/android-ndk-r10 --install-dir=${HOME}/android-toolchain --platform=android-8 --system=darwin-x86_64 --toolchain=arm-linux-androideabi-4.8
   ```
 1. Get the agcc wrapper scripts, and make sure they're both in your path (e.g. in `/usr/local/bin`). You'll need to update them in case the NDK version has changed since your last build (e.g. from r8b to r8c).
-  ```bash
+  ```Shell
   $ wget https://neurodroid.googlecode.com/git/nrn/agcc
   $ wget https://neurodroid.googlecode.com/git/nrn/agcc-vfp
   $ sudo mv agcc* /usr/local/bin
@@ -36,31 +36,31 @@
 
 ~~Boost is no longer required since we updated to encfs 1.8.0.~~
 1. Download and patch Boost:
-  ```bash
+  ```Shell
   $ cd ${CRYPTONITE}/boost
   $ ./download.sh
   ```
 1. Build Boost:
-  ```bash
+  ```Shell
   $ ./build.sh
   ```
 
 ## OpenSSL
 
 1. Download OpenSSL:
-  ```bash
+  ```Shell
   $ cd ${CRYPTONITE}/openssl
   $ ./download.sh
   ```
 1. Build OpenSSL:
-  ```bash
+  ```Shell
   $ ./build.sh
   ```
 
 ## FUSE
 
 1. Build FUSE:
-  ```bash
+  ```Shell
   $ cd ${CRYPTONITE}/fuse28
   $ ./build.sh
   ```
@@ -68,36 +68,36 @@
 ## rlog
 
 1. Download rlog:
-  ```bash
+  ```Shell
   $ cd ${CRYPTONITE}/rlog
   $ ./download.sh
   ```
 1. Build rlog:
-  ```bash
+  ```Shell
   $ ./build.sh
   ```
 <!---
 ## protobuf
 
 1. Download protobuf:
-  ```bash
+  ```Shell
   $ cd ${CRYPTONITE}/protobuf
   $ ./download.sh
   ```
 1. Build protobuf:
-  ```bash
+  ```Shell
   $ ./build.sh
   ```
 
 ## tinyxml
 
 1. Download tinyxml:
-  ```bash
+  ```Shell
   $ cd ${CRYPTONITE}/tinyxml
   $ ./download.sh
   ```
 1. Build tinyxml:
-  ```bash
+  ```Shell
   $ ./build.sh
   ```
 -->
@@ -105,20 +105,20 @@
 
 1. Get GNU sed, automake and autoreconf (which is part of the autoconf package on most systems):
 1. On Ubuntu:
-  ```bash
+  ```Shell
   $ sudo apt-get install autoconf automake
   ```
 1. On OS X:
-  ```bash
+  ```Shell
   $ sudo port install gsed autoconf automake
   ```
 1. Download and patch EncFS:
-  ```bash
+  ```Shell
   $ cd ${CRYPTONITE}/encfs-1.7.4
   $ ./download.sh
   ```
 1. Build EncFS:
-  ```bash
+  ```Shell
   $ ./build.sh
   ```
 
@@ -127,11 +127,11 @@ You'll end up with a split version of the standalone encfs binary in `${CRYPTONI
 ## Cryptonite JNI
 
 1. Add the file `${CRYPTONITE}/cryptonite/jni/android_key.h` if you have it (contains the dropbox keys for this app). Otherwise you can do:
-  ```bash
+  ```Shell
   $ ln -s ${CRYPTONITE}/cryptonite/jni/android_fake.h ${CRYPTONITE}/cryptonite/jni/android_key.h
   ```
 1. Build libcryptonite.so for armeabi and armeabi-v7a:
-  ```bash
+  ```Shell
   $ cd ${CRYPTONITE}/cryptonite
   $ ./jni-build.sh
   ```
@@ -149,14 +149,14 @@ You'll end up with a split version of the standalone encfs binary in `${CRYPTONI
 Start a new Android project from existing code in Eclipse using `${CRYPTONITE}/cryptonite` as the root directory. Then go to "Configure Build Path -> Add JARs" and add Dropbox SDK jars.
 
 If you don't have the Dropbox keys, generate fake ones:
-    ```bash
+    ```Shell
     $ cd ${CRYPTONITE}/cryptonite
     $ echo "db-xxxxxxxxxxxxxxx" > AndroidManifest.xml.key
     $ echo "db-xxxxxxxxxxxxxxx" > AndroidManifest.xml.key2
     $ cd ..
     ```
 Then, insert the keys into AndroidManifest.xml:
-    ```bash
+    ```Shell
     $ cd ${CRYPTONITE}
     $ ./insert_key.sh
     ```
@@ -164,12 +164,12 @@ Then, insert the keys into AndroidManifest.xml:
 Make sure that you set the compiler compliance level to 1.6 (Project settings -> Java compiler).
 
 Alternatively, build from the command line. First, generate `${CRYPTONITE}/cryptonite/build.xml` if you don't have it yet (`android` is located in the `tools` subdirectory of the Android SDK):
-    ```bash
+    ```Shell
     $ cd ${CRYPTONITE}/cryptonite
     $ android update project --path .
     ```
 The `.` at the end of the line is intentional. Then, generate an Android package:
-    ```bash
+    ```Shell
     $ cd ${CRYPTONITE}/cryptonite
     $ ant debug
     ```
@@ -185,12 +185,12 @@ Get the official ndk and build FUSE [as described above](https://code.google.com
 ## wxWidgets
 
 1. Download and patch wxWidgets:
-  ```bash
+  ```Shell
   $ cd ${CRYPTONITE}/wx
   $ ./download.sh
   ```
 1. Build wxWidgets:
-  ```bash
+  ```Shell
   $ ./build.sh
   ```
 
@@ -198,23 +198,23 @@ Get the official ndk and build FUSE [as described above](https://code.google.com
 
 1. Get the [TrueCrypt source distribution](http://www.truecrypt.org/downloads2) and save it under `${CRYPTONITE}/tc/`
 1. Extract and patch the source and get some additional header files:
-  ```bash
+  ```Shell
   $ cd ${CRYPTONITE}/tc
   $ ./patch.sh
   ```
 1. Build TrueCrypt:
-  ```bash
+  ```Shell
   $ ./build.sh
   ```
 
 The truecrypt binary will be located in `${CRYPTONITE}/tc/truecrypt-7.1a-source/Main/truecrypt`. You can push it directly to the Cryptonite app directory if you have a rooted phone:
-    ```bash
+    ```Shell
     $ adb root
     $ adb push ${CRYPTONITE}/tc/truecrypt-7.1a-source/Main/truecrypt /data/data/csh.cryptonite
     ```
 
 And then test whether it's working:
-    ```bash
+    ```Shell
     adb shell
     # cd /data/data/csh.cryptonite
     # ./truecrypt
