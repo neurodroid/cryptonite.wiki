@@ -6,19 +6,19 @@
 
 ## Toolchain setup
 
-1. Get the current [android ndk](https://developer.android.com/sdk/ndk/index.html) (`r10` at the time of writing).
+1. Get the current [android ndk](https://developer.android.com/sdk/ndk/index.html) (`r10d` at the time of writing).
 2. Set up a standalone toolchain:
 ```bash
-  $ cd ${HOME}/android-ndk-r10/build/tools
+  $ cd ${HOME}/android-ndk-r10d/build/tools
   $ rm -rf ${HOME}/android-toolchain
 ```
 3. On Linux:
 ```bash
-  $ ./make-standalone-toolchain.sh --arch=arm --ndk-dir=${HOME}/android-ndk-r10 --install-dir=${HOME}/android-toolchain --platform=android-8 --system=linux-x86_64 --toolchain=arm-linux-androideabi-4.8
+  $ ./make-standalone-toolchain.sh --arch=arm --ndk-dir=${HOME}/android-ndk-r10d --install-dir=${HOME}/android-toolchain --platform=android-8 --system=linux-x86_64 --toolchain=arm-linux-androideabi-4.8
 ```
 4. On Mac:
 ```bash
-  $ ./make-standalone-toolchain.sh --arch=arm --ndk-dir=${HOME}/android-ndk-r10 --install-dir=${HOME}/android-toolchain --platform=android-8 --system=darwin-x86_64 --toolchain=arm-linux-androideabi-4.8
+  $ ./make-standalone-toolchain.sh --arch=arm --ndk-dir=${HOME}/android-ndk-r10d --install-dir=${HOME}/android-toolchain --platform=android-8 --system=darwin-x86_64 --toolchain=arm-linux-androideabi-4.8
 ```
 5. Get the agcc wrapper scripts, and make sure they're both in your path (e.g. in `/usr/local/bin`). You'll need to update them in case the NDK version has changed since your last build (e.g. from r8b to r8c).
 ```bash
