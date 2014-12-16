@@ -117,7 +117,7 @@ On OS X:
 ```
 4. Download and patch EncFS:
 ```bash
-  $ cd ${CRYPTONITE}/encfs-1.7.4
+  $ cd ${CRYPTONITE}/encfs-1.7.5
   $ ./download.sh
 ```
 5. Build EncFS:
