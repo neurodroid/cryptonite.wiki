@@ -14,11 +14,11 @@
 ```
 3. On Linux:
 ```bash
-  $ ./make-standalone-toolchain.sh --arch=arm --ndk-dir=${HOME}/android-ndk-r10d --install-dir=${HOME}/android-toolchain --platform=android-15 --system=linux-x86_64
+  $ ./make-standalone-toolchain.sh --arch=arm --ndk-dir=${HOME}/android-ndk-r10d --install-dir=${HOME}/android-toolchain --platform=android-16 --system=linux-x86_64
 ```
 4. On Mac:
 ```bash
-  $ ./make-standalone-toolchain.sh --arch=arm --ndk-dir=${HOME}/android-ndk-r10d --install-dir=${HOME}/android-toolchain --platform=android-15 --system=darwin-x86_64
+  $ ./make-standalone-toolchain.sh --arch=arm --ndk-dir=${HOME}/android-ndk-r10d --install-dir=${HOME}/android-toolchain --platform=android-16 --system=darwin-x86_64
 ```
 5. Get the agcc wrapper scripts, and make sure they're both in your path (e.g. in `/usr/local/bin`). You'll need to update them in case the NDK version has changed since your last build (e.g. from r8b to r8c).
 ```bash
