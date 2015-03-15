@@ -1,5 +1,13 @@
 # Changelog
 
+### 0.7.11-0.7.17 BETA
+
+- Improve support for deeply nested Dropbox folders.
+- Ugly hack to support mounting on some devices (see Preferences).
+- encfs binary should now work on Android 5 and later.
+- Update openssl and Dropbox sdk.
+- Minor bug fixes and improvements.
+
 ### 0.7.7-0.7.10 ALPHA
 
 - Fix a bug where some decrypted Dropbox folders would be empty.
