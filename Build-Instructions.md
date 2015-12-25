@@ -67,6 +67,14 @@
 
 ## FUSE
 
+1. Get FUSE:
+   ```bash
+     $ cd ${CRYPTONITE}
+     $ git submodule init
+     $ git submodule update
+
+   ```
+
 1. Build FUSE:
    ```bash
      $ cd ${CRYPTONITE}/fuse28
