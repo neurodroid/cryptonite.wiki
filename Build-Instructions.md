@@ -6,28 +6,28 @@
 
 ## Toolchain setup
 
-1. Get the current [android ndk](https://developer.android.com/sdk/ndk/index.html) (`r10d` at the time of writing).
+1. Get the current [android ndk](https://developer.android.com/sdk/ndk/index.html) (`r10e` at the time of writing).
 2. Set up a standalone toolchain:
-```bash
-  $ cd ${HOME}/android-ndk-r10d/build/tools
-  $ rm -rf ${HOME}/android-toolchain
-```
+   ```bash
+     $ cd ${HOME}/android-ndk-r10e/build/tools
+     $ rm -rf ${HOME}/android-toolchain
+   ```
 3. On Linux:
-```bash
-  $ ./make-standalone-toolchain.sh --arch=arm --ndk-dir=${HOME}/android-ndk-r10d --install-dir=${HOME}/android-toolchain --platform=android-16 --system=linux-x86_64
-```
+   ```bash
+     $ ./make-standalone-toolchain.sh --arch=arm --ndk-dir=${HOME}/android-ndk-r10e --install-dir=${HOME}/android-toolchain --platform=android-16 --system=linux-x86_64
+   ```
 4. On Mac:
-```bash
-  $ ./make-standalone-toolchain.sh --arch=arm --ndk-dir=${HOME}/android-ndk-r10d --install-dir=${HOME}/android-toolchain --platform=android-16 --system=darwin-x86_64
-```
+   ```bash
+     $ ./make-standalone-toolchain.sh --arch=arm --ndk-dir=${HOME}/android-ndk-r10e --install-dir=${HOME}/android-toolchain --platform=android-16 --system=darwin-x86_64
+   ```
 5. Get the agcc wrapper scripts, and make sure they're both in your path (e.g. in `/usr/local/bin`). You'll need to update them in case the NDK version has changed since your last build (e.g. from r8b to r8c).
-```bash
-  $ wget https://neurodroid.googlecode.com/git/nrn/agcc
-  $ wget https://neurodroid.googlecode.com/git/nrn/agcc-vfp
-  $ sudo mv agcc* /usr/local/bin
-  $ sudo chmod +x /usr/local/bin/agcc*
+   ```bash
+     $ wget https://neurodroid.googlecode.com/git/nrn/agcc
+     $ wget https://neurodroid.googlecode.com/git/nrn/agcc-vfp
+     $ sudo mv agcc* /usr/local/bin
+     $ sudo chmod +x /usr/local/bin/agcc*
 
-```
+   ```
 6. Then, get the latest Cryptonite code from the [git repository](https://code.google.com/p/cryptonite/source/checkout). `${CRYPTONITE}` will refer to the cryptonite source directory. It's strongly recommended to put it into `${HOME}/cryptonite` at this time because some build scripts use hard-coded references to this directory (someone come up with a solution please!).
 
 **You'll need all dependencies listed below (Boost, OpenSSL, FUSE, rlog) to build EncFS and Cryptonite.**
