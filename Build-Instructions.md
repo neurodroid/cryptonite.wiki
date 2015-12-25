@@ -173,28 +173,28 @@ Start a new Android project from existing code in Eclipse using `${CRYPTONITE}/c
 
 If you don't have the Dropbox keys, generate fake ones:
 ```bash
-    $ cd ${CRYPTONITE}/cryptonite
-    $ echo "db-xxxxxxxxxxxxxxx" > AndroidManifest.xml.key
-    $ echo "db-xxxxxxxxxxxxxxx" > AndroidManifest.xml.key2
-    $ cd ..
+$ cd ${CRYPTONITE}/cryptonite
+$ echo "db-xxxxxxxxxxxxxxx" > AndroidManifest.xml.key
+$ echo "db-xxxxxxxxxxxxxxx" > AndroidManifest.xml.key2
+$ cd ..
 ```
 Then, insert the keys into AndroidManifest.xml:
 ```bash
-    $ cd ${CRYPTONITE}
-    $ ./insert_key.sh
+$ cd ${CRYPTONITE}
+$ ./insert_key.sh
 ```
 
 Make sure that you set the compiler compliance level to 1.6 (Project settings -> Java compiler).
 
 Alternatively, build from the command line. First, generate `${CRYPTONITE}/cryptonite/build.xml` if you don't have it yet (`android` is located in the `tools` subdirectory of the Android SDK):
 ```bash
-    $ cd ${CRYPTONITE}/cryptonite
-    $ android update project --path .
+$ cd ${CRYPTONITE}/cryptonite
+$ android update project --path .
 ```
 The `.` at the end of the line is intentional. Then, generate an Android package:
 ```bash
-    $ cd ${CRYPTONITE}/cryptonite
-    $ ant debug
+$ cd ${CRYPTONITE}/cryptonite
+$ ant debug
 ```
 This will produce an apk in `${CRYPTONITE}/cryptonite/bin/cryptonite-debug.apk`
 
@@ -235,17 +235,17 @@ Get the official ndk and build FUSE [as described above](https://code.google.com
    ```
 
 The truecrypt binary will be located in `${CRYPTONITE}/tc/truecrypt-7.1a-source/Main/truecrypt`. You can push it directly to the Cryptonite app directory if you have a rooted phone:
-   ```bash
-       $ adb root
-       $ adb push ${CRYPTONITE}/tc/truecrypt-7.1a-source/Main/truecrypt /data/data/csh.cryptonite
+```bash
+$ adb root
+$ adb push ${CRYPTONITE}/tc/truecrypt-7.1a-source/Main/truecrypt /data/data/csh.cryptonite
 
-   ```
+```
 
 And then test whether it's working:
-   ```bash
-       adb shell
-       # cd /data/data/csh.cryptonite
-       # ./truecrypt
+```bash
+adb shell
+# cd /data/data/csh.cryptonite
+# ./truecrypt
 
-   ```
+```
 This should print some usage information if everything went well.
