@@ -40,107 +40,124 @@
 ~~Boost is no longer required since we updated to encfs 1.8.0.~~
 
 1. Download and patch Boost:
-```bash
-  $ cd ${CRYPTONITE}/boost
-  $ ./download.sh
-```
+   ```bash
+     $ cd ${CRYPTONITE}/boost
+     $ ./download.sh
+
+   ```
 2. Build Boost:
-```bash
-  $ ./build.sh
-```
+   ```bash
+     $ ./build.sh
+
+   ```
 
 ## OpenSSL
 
 1. Download OpenSSL:
-```bash
-  $ cd ${CRYPTONITE}/openssl
-  $ ./download.sh
-```
+   ```bash
+     $ cd ${CRYPTONITE}/openssl
+     $ ./download.sh
+
+   ```
 2. Build OpenSSL:
-```bash
-  $ ./build.sh
-```
+   ```bash
+     $ ./build.sh
+
+   ```
 
 ## FUSE
 
 1. Build FUSE:
-```bash
-  $ cd ${CRYPTONITE}/fuse28
-  $ ./build.sh
-```
+   ```bash
+     $ cd ${CRYPTONITE}/fuse28
+     $ ./build.sh
+
+   ```
 
 ## rlog
 
 1. Download rlog:
-```bash
-  $ cd ${CRYPTONITE}/rlog
-  $ ./download.sh
-```
+   ```bash
+     $ cd ${CRYPTONITE}/rlog
+     $ ./download.sh
+
+   ```
 2. Build rlog:
-```bash
-  $ ./build.sh
-```
+   ```bash
+     $ ./build.sh
+
+   ```
 <!---
 ## protobuf
 
 1. Download protobuf:
-```bash
-  $ cd ${CRYPTONITE}/protobuf
-  $ ./download.sh
-```
+   ```bash
+     $ cd ${CRYPTONITE}/protobuf
+     $ ./download.sh
+
+   ```
 2. Build protobuf:
-```bash
-  $ ./build.sh
-```
+   ```bash
+     $ ./build.sh
+
+   ```
 
 ## tinyxml
 
 1. Download tinyxml:
-```bash
-  $ cd ${CRYPTONITE}/tinyxml
-  $ ./download.sh
-```
+   ```bash
+     $ cd ${CRYPTONITE}/tinyxml
+     $ ./download.sh
+
+   ```
 2. Build tinyxml:
-```bash
-  $ ./build.sh
-```
+   ```bash
+     $ ./build.sh
+
+   ```
 -->
 ## EncFS
 
 1. Get GNU sed, automake and autoreconf (which is part of the autoconf package on most systems):
 
 On Ubuntu:
-```bash
-  $ sudo apt-get install autoconf automake
-```
+   ```bash
+     $ sudo apt-get install autoconf automake
+
+   ```
 
 On OS X:
-```bash
-  $ sudo port install gsed autoconf automake
-```
+   ```bash
+     $ sudo port install gsed autoconf automake
+
+   ```
 4. Download and patch EncFS:
-```bash
-  $ cd ${CRYPTONITE}/encfs-1.7.5
-  $ ./download.sh
-```
+   ```bash
+     $ cd ${CRYPTONITE}/encfs-1.7.5
+     $ ./download.sh
+
+   ```
 5. Build EncFS:
-```bash
-  $ ./build.sh
-```
+   ```bash
+     $ ./build.sh
+
+   ```
 
 You'll end up with a split version of the standalone encfs binary in `${CRYPTONITE}/cryptonite/assets/arm{-v7a}/`
 
 ## Cryptonite JNI
 
 1. Add the file `${CRYPTONITE}/cryptonite/jni/android_key.h` if you have it (contains the dropbox keys for this app). Otherwise you can do:
-```bash
-  $ ln -s ${CRYPTONITE}/cryptonite/jni/android_fake.h ${CRYPTONITE}/cryptonite/jni/android_key.h
-```
+   ```bash
+     $ ln -s ${CRYPTONITE}/cryptonite/jni/android_fake.h ${CRYPTONITE}/cryptonite/jni/android_key.h
+
+   ```
 2. Build libcryptonite.so for armeabi and armeabi-v7a:
-```bash
-  $ cd ${CRYPTONITE}/cryptonite
-  $ ./jni-build.sh
-```
+   ```bash
+     $ cd ${CRYPTONITE}/cryptonite
+     $ ./jni-build.sh
+
+   ```
 
 # Cryptonite app
 
@@ -191,38 +208,44 @@ Get the official ndk and build FUSE [as described above](https://code.google.com
 ## wxWidgets
 
 1. Download and patch wxWidgets:
-```bash
-  $ cd ${CRYPTONITE}/wx
-  $ ./download.sh
-```
-1. Build wxWidgets:
-```bash
-  $ ./build.sh
-```
+   ```bash
+     $ cd ${CRYPTONITE}/wx
+     $ ./download.sh
+
+   ```
+2. Build wxWidgets:
+   ```bash
+     $ ./build.sh
+
+   ```
 
 ## TrueCrypt
 
 1. Get the [TrueCrypt source distribution](http://www.truecrypt.org/downloads2) and save it under `${CRYPTONITE}/tc/`
 2. Extract and patch the source and get some additional header files:
-```bash
-  $ cd ${CRYPTONITE}/tc
-  $ ./patch.sh
-```
+   ```bash
+     $ cd ${CRYPTONITE}/tc
+     $ ./patch.sh
+
+   ```
 3. Build TrueCrypt:
-```bash
-  $ ./build.sh
-```
+   ```bash
+     $ ./build.sh
+
+   ```
 
 The truecrypt binary will be located in `${CRYPTONITE}/tc/truecrypt-7.1a-source/Main/truecrypt`. You can push it directly to the Cryptonite app directory if you have a rooted phone:
-```bash
-    $ adb root
-    $ adb push ${CRYPTONITE}/tc/truecrypt-7.1a-source/Main/truecrypt /data/data/csh.cryptonite
-```
+   ```bash
+       $ adb root
+       $ adb push ${CRYPTONITE}/tc/truecrypt-7.1a-source/Main/truecrypt /data/data/csh.cryptonite
+
+   ```
 
 And then test whether it's working:
-```bash
-    adb shell
-    # cd /data/data/csh.cryptonite
-    # ./truecrypt
-```
+   ```bash
+       adb shell
+       # cd /data/data/csh.cryptonite
+       # ./truecrypt
+
+   ```
 This should print some usage information if everything went well.
