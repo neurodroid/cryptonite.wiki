@@ -87,6 +87,7 @@
      $ ./build.sh
 
    ```
+
 <!---
 ## protobuf
 
@@ -116,6 +117,7 @@
 
    ```
 -->
+
 ## EncFS
 
 1. Get GNU sed, automake and autoreconf (which is part of the autoconf package on most systems):
