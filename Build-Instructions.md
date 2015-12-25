@@ -77,7 +77,7 @@
 
 1. Build FUSE:
    ```bash
-     $ cd ${CRYPTONITE}/fuse28
+     $ cd ${CRYPTONITE}/fuse293
      $ ./build.sh
 
    ```
