@@ -130,25 +130,25 @@
 
 1. Get GNU sed, automake and autoreconf (which is part of the autoconf package on most systems):
 
-On Ubuntu:
+   On Ubuntu:
    ```bash
      $ sudo apt-get install autoconf automake
 
    ```
 
-On OS X:
+   On OS X:
    ```bash
      $ sudo port install gsed autoconf automake
 
    ```
-4. Download EncFS for Android:
+2. Download EncFS for Android:
    ```bash
      $ cd ${CRYPTONITE}
      $ git submodule init
      $ git submodule update --remote
 
    ```
-5. Build EncFS:
+3. Build EncFS:
    ```bash
      $ cd ${CRYPTONITE}/encfs-1.8.1
      $ ./build.sh
