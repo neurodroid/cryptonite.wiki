@@ -71,7 +71,7 @@
    ```bash
      $ cd ${CRYPTONITE}
      $ git submodule init
-     $ git submodule update
+     $ git submodule update --remote
 
    ```
 
@@ -141,14 +141,16 @@ On OS X:
      $ sudo port install gsed autoconf automake
 
    ```
-4. Download and patch EncFS:
+4. Download EncFS for Android:
    ```bash
-     $ cd ${CRYPTONITE}/encfs-1.8.1
-     $ ./download.sh
+     $ cd ${CRYPTONITE}
+     $ git submodule init
+     $ git submodule update --remote
 
    ```
 5. Build EncFS:
    ```bash
+     $ cd ${CRYPTONITE}/encfs-1.8.1
      $ ./build.sh
 
    ```
